@@ -1,0 +1,18 @@
+# conf/model/resnettabular-classification.yaml
+
+_target_: src.models.classification.resnettabular.ResnetWithTabularInput
+name: resnettabular-classification
+
+num_filters_list: [512, 256, 128, 64, 32, 16]
+kernel_sizes_list: 5
+strides_list: 1
+padding: same # Only supported for stride 1, otherwise use "valid" (you will need to update the model because of skip connections)
+activation: tanh
+dropout_rate: 0.0
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+tabular_layer_sizes: [64, 32, 16]
+tabular_activation: relu
+tabular_dropout_rate: 0.1
+tabular_columns: ${dataset.tabular_columns}
+lr: 0.00001

@@ -1,0 +1,8 @@
+# conf/model/rese2ecg-classification.yaml
+
+_target_: src.models.classification.rese2ECG.RESE2ECG
+name: rese2ecg-classification
+
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+lr: 0.001

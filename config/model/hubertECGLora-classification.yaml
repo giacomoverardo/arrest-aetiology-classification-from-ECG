@@ -1,0 +1,15 @@
+# conf/model/hubertECGLora-classification.yaml
+
+name: hubertECGLora-classification
+_target_: src.models.classification.hubertECGLora.HubertECGLora
+
+
+size: "large" # "small", "base", "large"
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+lr: 0.0001
+
+# Lora parameters
+r: 32
+alpha: 1
+dropout: 0.1

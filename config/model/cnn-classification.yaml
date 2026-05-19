@@ -1,0 +1,14 @@
+# conf/model/cnn-classification.yaml
+
+_target_: src.models.classification.cnn.CNN
+name: cnn-classification
+
+num_filters_list: [512, 256, 128, 64, 32]
+kernel_sizes_list: 5
+strides_list: 2
+padding: valid
+activation: tanh
+dropout_rate: 0.1
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+lr: 0.0001

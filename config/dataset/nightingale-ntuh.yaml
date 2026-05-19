@@ -1,0 +1,40 @@
+# conf/dataset/nightingale-ntuh.yaml
+name: nightingale-ntuh
+load_function:
+  _target_: src.datasets.nightingale_ntuh.get_nightingale_dataset
+  datapath: ${data_path}
+  hour_before: 0
+  hour_after: 1
+  num_classes: ${dataset.num_classes}
+  format: pandas
+
+resultsfolder: nightingale-ntuh
+num_features: 12
+num_classes: 3
+sequence_length: 5000
+fs: 500
+
+val_size: 0.2
+test_size: 0.2
+
+perform_ecg_segmentation: false
+
+tabular_columns:
+  - VentricularRate
+  - AtrialRate
+  - QRSDuration
+  - QTInterval
+  - QTCorrected
+  - TAxis
+  - QRSCount
+  - QOnset
+  - QOffset
+  - TOffset
+  - QTcFrederica
+  - PatientAge
+  - Gender
+
+# If you want only the shorter list, replace the above with:
+# tabular_columns:
+#   - PatientAge
+#   - Gender

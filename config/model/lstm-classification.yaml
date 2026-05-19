@@ -1,0 +1,13 @@
+# conf/model/lstm-classification.yaml
+
+_target_: src.models.classification.lstm.LSTMModel
+name: lstm-classification
+
+lstm_units: 256
+num_layers: 6
+dropout_rate: 0.1
+embedding_dim: 128
+activation: relu
+num_classes: ${dataset.num_classes}
+num_features: ${dataset.num_features}
+lr: 0.0001

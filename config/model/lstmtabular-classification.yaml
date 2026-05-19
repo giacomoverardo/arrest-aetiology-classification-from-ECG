@@ -1,0 +1,18 @@
+# conf/model/lstmtabular-classification.yaml
+
+_target_: src.models.classification.lstmtabular.LSTMWithTabularInput
+name: lstmtabular-classification
+
+lstm_units: 256
+embedding_dim: 128
+num_layers: 6
+activation: relu
+dropout_rate: 0.1
+num_classes: ${dataset.num_classes}
+num_features: ${dataset.num_features}
+lr: 0.0001
+
+tabular_layer_sizes: [64, 32, 16]
+tabular_activation: relu
+tabular_dropout_rate: 0.1
+tabular_columns: ${dataset.tabular_columns}

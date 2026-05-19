@@ -1,0 +1,13 @@
+# conf/dataset/ecg5000.yaml
+name: ecg5000
+load_function:
+  _target_: src.datasets.ecg5000.get_ecg5000_dataset
+  datapath: ${data_path}
+
+resultsfolder: ecg5000
+num_features: 1
+num_classes: 5
+sequence_length: 140
+val_size: 0.2
+
+fs: 100

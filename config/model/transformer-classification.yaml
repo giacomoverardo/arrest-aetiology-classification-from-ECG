@@ -1,0 +1,13 @@
+# conf/model/transformer-classification.yaml
+
+_target_: src.models.classification.transformer.TransformerModel
+name: transformer-classification
+
+num_heads: 16
+ff_dim: 128
+num_layers: 12
+dropout_rate: 0.1
+num_classes: ${dataset.num_classes}
+num_features: ${dataset.num_features}
+activation: relu
+lr: 0.0001

@@ -1,0 +1,33 @@
+# conf/dataset/cau-ihca.yaml
+name: cau-ihca
+load_function:
+  _target_: src.datasets.cau.get_cau_all_dataset_v2
+  datapath: ${data_path}
+  format: numpy
+  num_classes: ${dataset.num_classes}
+  csv_filename: rosc_1h_after_giacomo.csv
+  source_filter: IHCA
+
+resultsfolder: cau-ihca
+num_features: 12
+num_classes: 3
+sequence_length: 5000
+fs: 500
+
+val_size: 0.2
+test_size: 0.2
+
+tabular_columns:
+  - VentricularRate
+  - AtrialRate
+  - QRSDuration
+  - QTInterval
+  - QTCorrected
+  - TAxis
+  - QRSCount
+  # - QOnset
+  # - QOffset
+  # - TOffset
+  # - QTcFrederica
+  - PatientAge
+  - Gender

@@ -1,0 +1,11 @@
+# conf/model/ecgFounder-classification.yaml
+
+name: ecgFounder-classification
+_target_: src.models.classification.ecgFounder.ECGFounderModel
+
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+pretrained: True  # Use pretrained weights
+model_path: ${data_path}/12_lead_ECGFounder.pth  # Path to the pretrained model weights
+
+lr: 0.0001

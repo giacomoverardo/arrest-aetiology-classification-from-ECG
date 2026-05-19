@@ -1,0 +1,13 @@
+# conf/model/rese2ecgtabular-classification.yaml
+
+_target_: src.models.classification.rese2ECGTabular.RESE2ECGTabular
+name: rese2ecgtabular-classification
+
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+lr: 0.000001
+
+tabular_layer_sizes: [64, 32, 16]
+tabular_activation: relu
+tabular_dropout_rate: 0.1
+tabular_columns: ${dataset.tabular_columns}

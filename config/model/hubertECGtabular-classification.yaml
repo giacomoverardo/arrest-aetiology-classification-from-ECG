@@ -1,0 +1,14 @@
+# conf/model/hubertECGtabular-classification.yaml
+
+name: hubertECGtabular-classification
+_target_: src.models.classification.hubertECGTabular.HubertECGTabular
+
+size: "large" # "small", "base", "large"
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+lr: 0.0001
+
+tabular_layer_sizes: [64, 32, 16]
+tabular_activation: relu
+tabular_dropout_rate: 0.1
+tabular_columns: ${dataset.tabular_columns}

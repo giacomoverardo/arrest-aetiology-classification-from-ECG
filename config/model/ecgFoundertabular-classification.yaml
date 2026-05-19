@@ -1,0 +1,16 @@
+# conf/model/ecgFounderTabular-classification.yaml
+
+name: ecgFounderTabular-classification
+_target_: src.models.classification.ecgFounderTabular.ECGFounderTabular
+
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+pretrained: True  # Use pretrained weights
+model_path: ${data_path}/12_lead_ECGFounder.pth  # Path to the pretrained model weights
+
+lr: 0.0001
+
+tabular_layer_sizes: [64, 32, 16]
+tabular_activation: relu
+tabular_dropout_rate: 0.1
+tabular_columns: ${dataset.tabular_columns}

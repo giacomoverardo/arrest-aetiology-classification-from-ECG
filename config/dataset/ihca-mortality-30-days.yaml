@@ -1,0 +1,18 @@
+# conf/dataset/ihca-mortality-30-days.yaml
+
+name: ihca-mortality-30-days
+load_function:
+  _target_: src.datasets.ihca.get_ihca_mortality_30_days_dataset
+  from_last_ecg: true
+  format: numpy
+  datapath: ${data_path}
+  filename: merged_dates_df.pkl
+  
+resultsfolder: ihca-mortality-30-days
+num_features: 12
+num_classes: 2
+sequence_length: 5000
+fs: 500
+
+val_size: 0.2
+test_size: 0.2

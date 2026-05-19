@@ -1,0 +1,27 @@
+# conf/ecg_classification.yaml
+
+defaults:
+  - optimizer: adam     # Optimizer to be used during training
+  - model: cnn-classification     # Model 
+  - dataset: ecg5000   # Dataset
+  # - callbacks:
+  #   - early-stopping
+  #   - checkpoint
+  #   - training-time
+  #   - learning-rate
+  - _self_
+
+train:                  
+  num_epochs: 10       # Number of training epochs
+  drop_percentage: 0.0 # Drop percentage for data (useful to quantify how much data is needed for training)
+  es_patience: 25      # Early stopping patience
+
+root_path: .                     # Location of your python script
+output_dir: ${root_path}/results  # Location of final results
+data_path:  ${root_path}/data      # Location of input data
+batch_size: 16                    # Batch size
+save_plots: True                  # Save resulting plot or not
+seed: 23                          # Seed for reproducibility
+random_number: 1                  # Random number for distinguishing between different runs
+completed: False                  # Is simulation completed (always false at startup)
+instance_output_dir: "${output_dir}/${model.name}_${dataset.name}/opt_${optimizer.name}_lr_${optimizer.learning_rate}/${now:%Y-%m-%d}/${now:%H-%M-%S}_${random_number}"

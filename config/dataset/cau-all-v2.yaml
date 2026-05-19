@@ -1,0 +1,33 @@
+# conf/dataset/cau-all-v2.yaml
+name: cau-all-v2
+load_function:
+  _target_: src.datasets.cau.get_cau_all_dataset_v2
+  datapath: ${data_path}
+  format: numpy
+  num_classes: ${dataset.num_classes}
+  csv_filename: SPECIFY_CSV_FILENAME_WITH_LABELS_AND_TABULAR_DATA
+
+resultsfolder: cau-all-v2
+num_features: 12
+num_classes: 3
+sequence_length: 5000
+fs: 500
+
+val_size: 0.2
+test_size: 0.2
+
+perform_ecg_segmentation: True
+tabular_columns:
+  - VentricularRate
+  - AtrialRate
+  - QRSDuration
+  - QTInterval
+  - QTCorrected
+  - TAxis
+  - QRSCount
+  # - QOnset
+  # - QOffset
+  # - TOffset
+  # - QTcFrederica
+  - PatientAge
+  - Gender

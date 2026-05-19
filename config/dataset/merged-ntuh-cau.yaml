@@ -1,0 +1,37 @@
+# conf/dataset/merged-ntuh-cau.yaml
+name: merged-ntuh-cau
+load_function:
+  _target_: src.datasets.merged_ntuh_cau.load_and_merge_ntuh_cau
+  num_classes: ${dataset.num_classes}
+  ntuh_path: ${data_path}
+  cau_path: ${data_path}
+  filter_by: 'rosc'  # or 'alert'
+  hour_after_ihca: 1
+  hour_after_ohca: 1
+  # Optionally add ntuh_kwargs and cau_kwargs if needed
+
+resultsfolder: merged-ntuh-cau
+num_features: 12
+num_classes: 2  # or 3, depending on your use case
+sequence_length: 5000
+fs: 500
+
+val_size: 0.2
+test_size: 0.2
+
+perform_ecg_segmentation: false
+
+tabular_columns:
+  - VentricularRate
+  - AtrialRate
+  - QRSDuration
+  - QTInterval
+  - QTCorrected
+  - TAxis
+  - QRSCount
+  # - QOnset
+  # - QOffset
+  # - TOffset
+  # - QTcFrederica
+  - PatientAge
+  - Gender

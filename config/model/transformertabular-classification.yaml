@@ -1,0 +1,18 @@
+# conf/model/transformertabular-classification.yaml
+
+_target_: src.models.classification.transformertabular.TransformerWithTabularInput
+name: transformertabular-classification
+
+num_heads: 8
+ff_dim: 128
+num_layers: 4
+activation: relu
+dropout_rate: 0.1
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+lr: 0.0001
+
+tabular_layer_sizes: [64, 32, 16]
+tabular_activation: relu
+tabular_dropout_rate: 0.1
+tabular_columns: ${dataset.tabular_columns}

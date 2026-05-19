@@ -1,0 +1,10 @@
+# conf/model/hubertECG-classification.yaml
+
+name: hubertECG-classification
+_target_: src.models.classification.hubertECG.HubertECG
+
+
+size: "large" # "small", "base", "large"
+num_features: ${dataset.num_features}
+num_classes: ${dataset.num_classes}
+lr: 0.0001
